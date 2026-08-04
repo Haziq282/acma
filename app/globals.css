@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  /* ── Brand ─────────────────────────────────── */
+  --color-primary:       #16a34a;   /* vibrant green — WCAG AA on dark */
+  --color-primary-dark:  #15803d;
+  --color-primary-light: #4ade80;   /* bright for text on dark bg */
+  --color-primary-glow:  rgba(22,163,74,0.25);
+
+  --color-accent:        #f59e0b;   /* amber gold */
+  --color-accent-light:  #fcd34d;
+  --color-accent-glow:   rgba(245,158,11,0.20);
+
+  --color-navy:          #0f172a;   /* base dark */
+  --color-navy-mid:      #1e293b;   /* card surfaces */
+  --color-navy-light:    #334155;   /* elevated */
+  --color-navy-border:   #475569;   /* borders on dark */
+
+  /* ── Surfaces (dark-first) ──────────────────── */
+  --color-surface:       #0f172a;
+  --color-surface-2:     #1e293b;
+  --color-surface-3:     #334155;
+  --color-border:        rgba(255,255,255,0.08);
+  --color-border-hover:  rgba(255,255,255,0.16);
+
+  /* ── Text ───────────────────────────────────── */
+  --color-text-primary:  #f1f5f9;   /* slate-100 */
+  --color-text-secondary:#94a3b8;   /* slate-400 */
+  --color-text-muted:    #64748b;   /* slate-500 */
+  --color-text-inverse:  #0f172a;
+
+  /* ── Feedback ───────────────────────────────── */
+  --color-success:       #22c55e;
+  --color-warning:       #f59e0b;
+  --color-error:         #ef4444;
+  --color-info:          #3b82f6;
+
+  /* ── Shadows ────────────────────────────────── */
+  --shadow-sm:   0 1px 3px rgba(0,0,0,.4);
+  --shadow-md:   0 4px 16px rgba(0,0,0,.5);
+  --shadow-lg:   0 16px 48px rgba(0,0,0,.6);
+  --shadow-card: 0 4px 24px rgba(0,0,0,.35);
+  --shadow-glow-green: 0 0 32px rgba(22,163,74,0.3);
+  --shadow-glow-gold:  0 0 32px rgba(245,158,11,0.25);
+
+  /* ── Radius ─────────────────────────────────── */
+  --radius-sm:   6px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ── Transitions ────────────────────────────── */
+  --transition-fast: 150ms cubic-bezier(0.4,0,0.2,1);
+  --transition-base: 250ms cubic-bezier(0.4,0,0.2,1);
+  --transition-slow: 400ms cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Global resets ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-inter, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Container ──────────────────────────────────── */
+.container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 640px)  { .container-page { padding-inline: 2rem; } }
+@media (min-width: 1024px) { .container-page { padding-inline: 3rem; } }
+
+/* ── Gradient helpers ───────────────────────────── */
+.gradient-brand {
+  background: linear-gradient(135deg, var(--color-primary) 0%, #0d9488 100%);
+}
+.gradient-gold {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+}
+.gradient-dark {
+  background: linear-gradient(180deg, var(--color-navy) 0%, #020617 100%);
+}
+.text-gradient-green {
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.text-gradient-gold {
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Glass card ─────────────────────────────────── */
+.glass-card {
+  background: rgba(30,41,59,0.6);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ── Card hover ─────────────────────────────────── */
+.card-hover {
+  transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-border-hover);
+}
+
+/* ── Glow button ────────────────────────────────── */
+.btn-glow-green { box-shadow: var(--shadow-glow-green); }
+.btn-glow-gold  { box-shadow: var(--shadow-glow-gold);  }
+
+/* ── Noise texture overlay ──────────────────────── */
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Scrollbar ──────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-navy); }
+::-webkit-scrollbar-thumb { background: var(--color-navy-light); border-radius: 999px; }

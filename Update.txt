@@ -1,0 +1,22 @@
+Suggestions I find I'll add here:
+When u complete some suggestion I put here open this file and remove it from this file.
+I'll add the suggestions here so when you complete that thing which I say in suggestion
+then edit it out from this doc. I'll just ask u to check the "update" and u should check this doc.
+
+Suggestions are:
+
+[DONE] Make a portion where I can be admin with my 67129@cch.edu.pk account
+[DONE] Review GitHub + Vercel deployment — see below
+[PENDING] Approval system: when someone logs in, send email to admin + allow approve/reject from admin portal
+
+Notes:
+- Existing Vercel deployment: https://elite-cadet-prep.vercel.app/
+- Vercel account: haziqkhan282@gmail.com
+
+
+To do:
+also I signed up by 67129@cch.edu.pk account then signed in but I cannot see the admin portal.
+also we need to work on things fast make list f things in easy words in which order to do so that I can show my website to them on the day of interview 3-4 days later like i wont purchase the domain yet but also not on local host i need some sort of link to give them so they can see my website
+complete these tasks
+
+but don't we need vibe prospecting tool for finding our clients and also for this website we won't charge anyone for teaching or qs bank and on the start write smthng like a non profitable organization
