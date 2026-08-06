@@ -68,12 +68,7 @@ export default function SignupPage() {
             <Alert variant="success" title="Account created!">
               Your account is pending approval. Join our WhatsApp group to get notified when you&apos;re approved.
             </Alert>
-            <a
-              href="https://chat.whatsapp.com/HYkBmANpvm1BD4awon23Rw"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block w-full"
-            >
+            <a href="https://chat.whatsapp.com/HYkBmANpvm1BD4awon23Rw" target="_blank" rel="noopener noreferrer" className="block w-full">
               <Button variant="primary" size="lg" className="w-full gap-2" style={{ background: "#25D366" }}>
                 Join ACMA WhatsApp Group
               </Button>
@@ -88,18 +83,20 @@ export default function SignupPage() {
             <Input label="Email address" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
             <Input label="Phone Number" type="tel" placeholder="03001234567" value={phone} onChange={(e) => setPhone(e.target.value)} required />
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-[var(--color-text-secondary)]">Target Exam</label>
+              <label className="text-sm font-medium text-[var(--color-text-secondary)]">Target College</label>
               <select
                 value={exam}
                 onChange={(e) => setExam(e.target.value)}
                 required
                 className="w-full px-4 py-3 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-3)] text-[var(--color-text-primary)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
               >
-                <option value="">Select your target exam</option>
-                <option value="cadet-college">Cadet College</option>
-                <option value="mdcat">MDCAT</option>
-                <option value="css">CSS/PMS</option>
-                <option value="issb">ISSB</option>
+                <option value="">Select your target college</option>
+                <option value="cch">Cadet College Hasanabdal (CCH)</option>
+                <option value="ccp">Cadet College Petaro (CCP)</option>
+                <option value="ccr">Cadet College Rasmanu (CCR)</option>
+                <option value="ccl">Cadet College Larkana (CCL)</option>
+                <option value="pma">PMA Kakul</option>
+                <option value="other">Other Cadet / Military College</option>
               </select>
             </div>
             <Input label="Password" type="password" placeholder="Min. 8 characters" value={password} onChange={(e) => setPassword(e.target.value)} required errorText={error || undefined} />
