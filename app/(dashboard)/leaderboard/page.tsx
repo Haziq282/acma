@@ -3,13 +3,13 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Badge } from "@/components/ui/Badge";
 
 const leaders = [
-  { rank: 1, name: "Fatima Khan", score: 9840, tests: 48, exam: "MDCAT", initials: "FK" },
-  { rank: 2, name: "Ahmed Raza", score: 9210, tests: 42, exam: "Cadet College", initials: "AR" },
-  { rank: 3, name: "Usman Tariq", score: 8975, tests: 39, exam: "CSS", initials: "UT" },
-  { rank: 4, name: "Sara Malik", score: 8640, tests: 35, exam: "MDCAT", initials: "SM" },
-  { rank: 5, name: "Hassan Ali", score: 8210, tests: 31, exam: "ISSB", initials: "HA" },
-  { rank: 6, name: "Ayesha Noor", score: 7980, tests: 29, exam: "Cadet College", initials: "AN" },
-  { rank: 7, name: "Bilal Ahmed", score: 7650, tests: 27, exam: "CSS", initials: "BA" },
+  { rank: 1, name: "Fatima Khan", score: 9840, tests: 48, college: "CCH", initials: "FK" },
+  { rank: 2, name: "Ahmed Raza", score: 9210, tests: 42, college: "CCP", initials: "AR" },
+  { rank: 3, name: "Usman Tariq", score: 8975, tests: 39, college: "CCH", initials: "UT" },
+  { rank: 4, name: "Sara Malik", score: 8640, tests: 35, college: "CCR", initials: "SM" },
+  { rank: 5, name: "Hassan Ali", score: 8210, tests: 31, college: "PMA", initials: "HA" },
+  { rank: 6, name: "Ayesha Noor", score: 7980, tests: 29, college: "CCH", initials: "AN" },
+  { rank: 7, name: "Bilal Ahmed", score: 7650, tests: 27, college: "CCL", initials: "BA" },
 ];
 
 const rankColors: Record<number, string> = {
@@ -25,10 +25,9 @@ export default function LeaderboardPage() {
         <h1 className="text-2xl font-bold text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-jakarta)" }}>
           Leaderboard
         </h1>
-        <p className="text-sm text-[var(--color-text-muted)] mt-1">Top performing students across Pakistan.</p>
+        <p className="text-sm text-[var(--color-text-muted)] mt-1">Top performing students preparing for Cadet & Military Colleges.</p>
       </div>
 
-      {/* Top 3 */}
       <div className="grid grid-cols-3 gap-4">
         {leaders.slice(0, 3).map((l) => (
           <div key={l.rank} className={`bg-[var(--color-surface-2)] rounded-[var(--radius-lg)] border p-5 text-center ${l.rank === 1 ? "border-amber-500/30" : "border-[var(--color-border)]"}`}>
@@ -37,14 +36,13 @@ export default function LeaderboardPage() {
             </div>
             <Avatar fallback={l.initials} size="lg" className="mx-auto mb-3" />
             <p className="font-semibold text-[var(--color-text-primary)] text-sm">{l.name}</p>
-            <p className="text-xs text-[var(--color-text-muted)] mb-2">{l.exam}</p>
+            <p className="text-xs text-[var(--color-text-muted)] mb-2">{l.college}</p>
             <p className="text-lg font-bold text-[var(--color-primary-light)]">{l.score.toLocaleString()}</p>
             <p className="text-xs text-[var(--color-text-muted)]">pts</p>
           </div>
         ))}
       </div>
 
-      {/* Full list */}
       <div className="bg-[var(--color-surface-2)] rounded-[var(--radius-lg)] border border-[var(--color-border)] overflow-hidden">
         <div className="px-5 py-3 border-b border-[var(--color-border)] flex items-center gap-2">
           <TrendingUp className="w-4 h-4 text-[var(--color-primary-light)]" />
@@ -59,7 +57,7 @@ export default function LeaderboardPage() {
                 <p className="text-sm font-medium text-[var(--color-text-primary)]">{l.name}</p>
                 <p className="text-xs text-[var(--color-text-muted)]">{l.tests} tests completed</p>
               </div>
-              <Badge variant="neutral" size="sm">{l.exam}</Badge>
+              <Badge variant="neutral" size="sm">{l.college}</Badge>
               <span className="font-bold text-[var(--color-primary-light)] text-sm">{l.score.toLocaleString()}</span>
             </div>
           ))}

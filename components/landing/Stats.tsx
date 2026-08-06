@@ -1,8 +1,8 @@
 const stats = [
-  { value: "5,000+", label: "Active Students", suffix: "" },
-  { value: "50,000+", label: "Practice Questions", suffix: "" },
-  { value: "92%", label: "Pass Rate", suffix: "" },
-  { value: "15+", label: "Exam Categories", suffix: "" },
+  { value: "5,000+", label: "Active Students" },
+  { value: "20,000+", label: "Practice MCQs" },
+  { value: "92%", label: "Admission Rate" },
+  { value: "10+", label: "Cadet Colleges Covered" },
 ];
 
 export function Stats() {

@@ -3,11 +3,12 @@
 import { Accordion } from "@/components/ui/Accordion";
 
 const faqs = [
-  { id: "1", trigger: "Which exams does ACMA cover?", content: "ACMA covers Cadet College entrance tests, MDCAT, CSS/PMS, ISSB preparation, and other competitive exams for Pakistani students." },
-  { id: "2", trigger: "Is ACMA free to use?", content: "ACMA offers a free tier with access to core practice questions. Premium plans unlock the full question bank, AI explanations, and detailed analytics." },
-  { id: "3", trigger: "How does the AI feedback work?", content: "After each answer, our AI explains why your answer was right or wrong, links it to the underlying concept, and suggests what to revise next." },
-  { id: "4", trigger: "Can I use ACMA on my phone?", content: "Yes — ACMA is fully responsive and works on any device including mobile phones and tablets." },
-  { id: "5", trigger: "How often is the question bank updated?", content: "We add new questions every week based on past papers, syllabus updates, and expert educator contributions." },
+  { id: "1", trigger: "Which cadet colleges does ACMA cover?", content: "ACMA covers entrance tests for all major cadet and military colleges in Pakistan including CCH (Hasanabdal), CCP (Petaro), CCR (Rasmanu), CCL (Larkana), PMA Kakul, and other cadet institutions." },
+  { id: "2", trigger: "What subjects are included?", content: "Our question bank covers Mathematics, English, General Science, Islamiat, Pakistan Studies, Urdu, IQ & Mental Ability, and General Knowledge — all subjects tested in cadet college entry exams." },
+  { id: "3", trigger: "Is ACMA free to use?", content: "ACMA requires joining our WhatsApp group and getting approved by the admin. Once approved, you get access to the full platform." },
+  { id: "4", trigger: "How does approval work?", content: "After signing up, join our WhatsApp group. The admin will verify your membership and approve your account — usually within 24 hours." },
+  { id: "5", trigger: "Can I use ACMA on my phone?", content: "Yes — ACMA is fully responsive and works perfectly on mobile phones and tablets." },
+  { id: "6", trigger: "How often is the question bank updated?", content: "We add new past paper questions and practice MCQs every week based on the latest cadet college exams." },
 ];
 
 export function FAQ() {
