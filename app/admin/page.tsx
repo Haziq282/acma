@@ -1,36 +1,44 @@
 import Link from "next/link";
-import { MessageSquare, Users } from "lucide-react";
+
+const cards = [
+  {
+    href: "/admin/users",
+    icon: "✅",
+    title: "Student Approvals",
+    desc: "Review pending signups and approve or reject students.",
+    color: "border-amber-500/30 bg-amber-500/5",
+  },
+  {
+    href: "/admin/questions",
+    icon: "📝",
+    title: "Question Bank",
+    desc: "Add, edit, and manage MCQs for cadet college prep.",
+    color: "border-[var(--color-primary)]/30 bg-[var(--color-primary)]/5",
+  },
+];
 
 export default function AdminPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-jakarta)" }}>
-        Admin Panel
+    <div>
+      <h1 className="text-2xl font-extrabold text-[var(--color-text-primary)] mb-2" style={{ fontFamily: "var(--font-jakarta)" }}>
+        Admin Overview
       </h1>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Link href="/admin/users">
-          <div className="card-hover bg-[var(--color-surface-2)] rounded-[var(--radius-lg)] border border-[var(--color-border)] p-6 shadow-[var(--shadow-sm)] flex items-center gap-4">
-            <div className="w-12 h-12 rounded-[var(--radius-md)] bg-amber-500/10 border border-amber-500/20 flex items-center justify-center">
-              <Users className="w-5 h-5 text-amber-400" />
-            </div>
-            <div>
-              <p className="font-semibold text-[var(--color-text-primary)]">Student Applications</p>
-              <p className="text-sm text-[var(--color-text-muted)]">Approve or reject student signups</p>
-            </div>
-          </div>
-        </Link>
+      <p className="text-[var(--color-text-secondary)] mb-8 text-sm">
+        Manage student approvals and question bank from here.
+      </p>
 
-        <Link href="/admin/feedback">
-          <div className="card-hover bg-[var(--color-surface-2)] rounded-[var(--radius-lg)] border border-[var(--color-border)] p-6 shadow-[var(--shadow-sm)] flex items-center gap-4">
-            <div className="w-12 h-12 rounded-[var(--radius-md)] bg-[var(--color-primary)]/10 border border-[var(--color-primary)]/20 flex items-center justify-center">
-              <MessageSquare className="w-5 h-5 text-[var(--color-primary-light)]" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        {cards.map((c) => (
+          <Link key={c.href} href={c.href}>
+            <div className={`card-hover rounded-[var(--radius-lg)] border p-6 ${c.color}`}>
+              <span className="text-4xl mb-4 block">{c.icon}</span>
+              <h2 className="font-bold text-[var(--color-text-primary)] text-lg mb-1" style={{ fontFamily: "var(--font-jakarta)" }}>
+                {c.title}
+              </h2>
+              <p className="text-sm text-[var(--color-text-muted)]">{c.desc}</p>
             </div>
-            <div>
-              <p className="font-semibold text-[var(--color-text-primary)]">Feedback</p>
-              <p className="text-sm text-[var(--color-text-muted)]">View and manage submissions</p>
-            </div>
-          </div>
-        </Link>
+          </Link>
+        ))}
       </div>
     </div>
   );
