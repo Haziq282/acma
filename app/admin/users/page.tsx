@@ -2,10 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { createClient } from "@/lib/supabase-client";
-import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
-import { Skeleton } from "@/components/ui/Skeleton";
-import { Check, X, MessageCircle, Clock } from "lucide-react";
 
 interface Profile {
   id: string;
@@ -17,136 +13,148 @@ interface Profile {
   created_at: string;
 }
 
-const examLabels: Record<string, string> = {
-  "cadet-college": "Cadet College",
-  mdcat: "MDCAT",
-  css: "CSS/PMS",
-  issb: "ISSB",
+const COLLEGE_LABELS: Record<string, string> = {
+  cch: "CCH", ccp: "CCP", ccr: "CCR", ccl: "CCL", pma: "PMA", other: "Other",
 };
 
 export default function AdminUsersPage() {
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState<string | null>(null);
-  const [filter, setFilter] = useState<"all" | "pending" | "approved" | "rejected">("pending");
 
-  const fetchProfiles = useCallback(async () => {
+  const fetch = useCallback(async () => {
     setLoading(true);
     const supabase = createClient();
-    const { data } = await supabase
-      .from("profiles")
-      .select("*")
-      .order("created_at", { ascending: false });
+    const { data } = await supabase.from("profiles").select("*").order("created_at", { ascending: false });
     setProfiles((data as Profile[]) ?? []);
     setLoading(false);
   }, []);
 
-  useEffect(() => { fetchProfiles(); }, [fetchProfiles]);
+  useEffect(() => { fetch(); }, [fetch]);
 
-  const updateStatus = async (id: string, status: "approved" | "rejected") => {
+  const update = async (id: string, status: "approved" | "rejected") => {
     setUpdating(id);
     const supabase = createClient();
     await supabase.from("profiles").update({ status }).eq("id", id);
-    setProfiles((prev) => prev.map((p) => (p.id === id ? { ...p, status } : p)));
+    setProfiles((prev) => prev.map((p) => p.id === id ? { ...p, status } : p));
     setUpdating(null);
   };
 
-  const filtered = profiles.filter((p) => filter === "all" || p.status === filter);
-  const pendingCount = profiles.filter((p) => p.status === "pending").length;
+  const pending = profiles.filter((p) => p.status === "pending");
+  const approved = profiles.filter((p) => p.status === "approved");
+  const rejected = profiles.filter((p) => p.status === "rejected");
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between flex-wrap gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-[var(--color-text-primary)]" style={{ fontFamily: "var(--font-jakarta)" }}>
-            Student Applications
-          </h1>
-          <p className="text-sm text-[var(--color-text-muted)] mt-1">
-            {profiles.length} total · {pendingCount} pending approval
-          </p>
-        </div>
-        {pendingCount > 0 && (
-          <div className="flex items-center gap-2 px-3 py-2 rounded-[var(--radius-md)] bg-amber-500/10 border border-amber-500/20">
-            <Clock className="w-4 h-4 text-amber-400" />
-            <span className="text-sm text-amber-400 font-medium">{pendingCount} awaiting review</span>
-          </div>
-        )}
-      </div>
-
-      <div className="flex gap-2 flex-wrap">
-        {(["pending", "approved", "rejected", "all"] as const).map((f) => (
-          <button
-            key={f}
-            onClick={() => setFilter(f)}
-            className={`px-4 py-1.5 rounded-[var(--radius-full)] text-sm font-medium transition-colors capitalize ${
-              filter === f
-                ? "bg-[var(--color-primary)] text-white"
-                : "bg-[var(--color-surface-3)] text-[var(--color-text-muted)] hover:text-[var(--color-text-primary)]"
-            }`}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
+    <div>
+      <h1 className="text-3xl font-black text-white mb-1 tracking-tight">MANAGE STUDENTS</h1>
+      <p className="text-white/50 mb-8 text-sm">Approve or revoke student access below.</p>
 
       {loading ? (
-        <div className="flex flex-col gap-3">
-          {[1, 2, 3].map((i) => <Skeleton key={i} variant="rect" height="80px" />)}
-        </div>
-      ) : filtered.length === 0 ? (
-        <p className="text-[var(--color-text-muted)] text-sm">No {filter === "all" ? "" : filter} applications.</p>
+        <p className="text-white/40 text-sm">Loading...</p>
       ) : (
-        <div className="flex flex-col gap-3">
-          {filtered.map((profile) => (
-            <div
-              key={profile.id}
-              className={`bg-[var(--color-surface-2)] rounded-[var(--radius-lg)] border p-5 shadow-[var(--shadow-sm)] ${
-                profile.status === "rejected" ? "opacity-60 border-[var(--color-border)]" :
-                profile.status === "pending" ? "border-amber-500/30" : "border-[var(--color-border)]"
-              }`}
-            >
-              <div className="flex items-start justify-between gap-4 flex-wrap">
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-3 mb-2 flex-wrap">
-                    <span className="font-semibold text-[var(--color-text-primary)]">{profile.full_name || "—"}</span>
-                    <Badge variant={profile.status === "approved" ? "success" : profile.status === "rejected" ? "error" : "gold"} size="sm" dot>
-                      {profile.status}
-                    </Badge>
-                    {profile.exam_target && (
-                      <Badge variant="neutral" size="sm">{examLabels[profile.exam_target] ?? profile.exam_target}</Badge>
-                    )}
+        <div className="flex flex-col gap-8">
+          {/* Pending */}
+          {pending.length > 0 && (
+            <div>
+              <h2 className="text-white/50 text-xs font-semibold uppercase tracking-widest mb-3">
+                Pending Approval ({pending.length})
+              </h2>
+              <div className="flex flex-col gap-3">
+                {pending.map((p) => (
+                  <div key={p.id} className="bg-[#161b22] rounded-2xl border border-amber-500/20 p-5">
+                    <p className="font-bold text-white text-lg mb-1">{p.full_name || "—"}</p>
+                    <div className="flex flex-col gap-1 mb-4 text-sm text-white/50">
+                      <span>✉️ {p.email}</span>
+                      {p.phone && <span>📱 {p.phone}</span>}
+                      {p.exam_target && <span>🎯 Target: {COLLEGE_LABELS[p.exam_target] ?? p.exam_target}</span>}
+                      <span>🕐 {new Date(p.created_at).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" })}</span>
+                    </div>
+                    <div className="flex gap-3 flex-wrap">
+                      <a href="https://chat.whatsapp.com/HYkBmANpvm1BD4awon23Rw" target="_blank" rel="noopener noreferrer"
+                        className="px-4 py-2 rounded-xl text-sm font-bold bg-[#25D366] text-white hover:opacity-90 transition-opacity">
+                        📲 Check WhatsApp Group
+                      </a>
+                      <button
+                        disabled={updating === p.id}
+                        onClick={() => update(p.id, "approved")}
+                        className="px-4 py-2 rounded-xl text-sm font-bold bg-green-500 text-white hover:bg-green-600 transition-colors disabled:opacity-50 flex items-center gap-2"
+                      >
+                        ✅ Approve
+                      </button>
+                      <button
+                        disabled={updating === p.id}
+                        onClick={() => update(p.id, "rejected")}
+                        className="px-4 py-2 rounded-xl text-sm font-bold bg-red-600/80 text-white hover:bg-red-600 transition-colors disabled:opacity-50 flex items-center gap-2"
+                      >
+                        ✖ Reject
+                      </button>
+                    </div>
                   </div>
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--color-text-muted)]">
-                    <span>{profile.email}</span>
-                    {profile.phone && <span>{profile.phone}</span>}
-                    <span>{new Date(profile.created_at).toLocaleDateString("en-PK", { day: "numeric", month: "short", year: "numeric" })}</span>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0 flex-wrap">
-                  {/* Open WhatsApp group */}
-                  <a href="https://chat.whatsapp.com/HYkBmANpvm1BD4awon23Rw" target="_blank" rel="noopener noreferrer">
-                    <Button variant="secondary" size="sm" className="gap-1.5">
-                      <MessageCircle className="w-3.5 h-3.5" style={{ color: "#25D366" }} />
-                      WhatsApp Group
-                    </Button>
-                  </a>
-
-                  {profile.status !== "approved" && (
-                    <Button variant="primary" size="sm" disabled={updating === profile.id} onClick={() => updateStatus(profile.id, "approved")} className="gap-1.5">
-                      <Check className="w-3.5 h-3.5" /> Approve
-                    </Button>
-                  )}
-
-                  {profile.status !== "rejected" && (
-                    <Button variant="destructive" size="sm" disabled={updating === profile.id} onClick={() => updateStatus(profile.id, "rejected")} className="gap-1.5">
-                      <X className="w-3.5 h-3.5" /> Reject
-                    </Button>
-                  )}
-                </div>
+                ))}
               </div>
             </div>
-          ))}
+          )}
+
+          {pending.length === 0 && (
+            <div className="bg-[#161b22] rounded-2xl border border-white/10 p-6 text-center">
+              <p className="text-4xl mb-2">✅</p>
+              <p className="text-white/50 text-sm">No pending approvals</p>
+            </div>
+          )}
+
+          {/* Approved */}
+          {approved.length > 0 && (
+            <div>
+              <h2 className="text-white/50 text-xs font-semibold uppercase tracking-widest mb-3">
+                Approved Students ({approved.length})
+              </h2>
+              <div className="flex flex-col gap-3">
+                {approved.map((p) => (
+                  <div key={p.id} className="bg-[#161b22] rounded-2xl border border-white/10 p-5 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="font-bold text-white">{p.full_name || "—"}</p>
+                      <p className="text-sm text-white/50">✉️ {p.email}</p>
+                      <p className="text-xs text-green-400 mt-1">✅ Active</p>
+                    </div>
+                    <button
+                      disabled={updating === p.id}
+                      onClick={() => update(p.id, "rejected")}
+                      className="px-4 py-2 rounded-xl text-sm font-bold bg-red-600/20 text-red-400 border border-red-600/30 hover:bg-red-600/30 transition-colors disabled:opacity-50 shrink-0"
+                    >
+                      🚫 Revoke
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Rejected */}
+          {rejected.length > 0 && (
+            <div>
+              <h2 className="text-white/50 text-xs font-semibold uppercase tracking-widest mb-3">
+                Rejected ({rejected.length})
+              </h2>
+              <div className="flex flex-col gap-3">
+                {rejected.map((p) => (
+                  <div key={p.id} className="bg-[#161b22] rounded-2xl border border-white/10 p-5 flex items-center justify-between gap-4 opacity-60">
+                    <div>
+                      <p className="font-bold text-white">{p.full_name || "—"}</p>
+                      <p className="text-sm text-white/50">✉️ {p.email}</p>
+                      <p className="text-xs text-red-400 mt-1">✖ Rejected</p>
+                    </div>
+                    <button
+                      disabled={updating === p.id}
+                      onClick={() => update(p.id, "approved")}
+                      className="px-4 py-2 rounded-xl text-sm font-bold bg-green-500/20 text-green-400 border border-green-500/30 hover:bg-green-500/30 transition-colors disabled:opacity-50 shrink-0"
+                    >
+                      ✅ Re-approve
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       )}
     </div>
