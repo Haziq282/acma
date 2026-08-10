@@ -4,29 +4,38 @@ export async function POST(request: Request) {
   try {
     const { messages } = await request.json();
 
-    const res = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-api-key": process.env.ANTHROPIC_API_KEY ?? "",
-        "anthropic-version": "2023-06-01",
-      },
-      body: JSON.stringify({
-        model: "claude-haiku-4-5-20251001",
-        max_tokens: 1024,
-        system: "You are an expert AI tutor helping Pakistani students prepare for Cadet College and Military College entrance tests. You specialize in Mathematics, English, General Science, Islamiat, Pakistan Studies, Urdu, IQ & Mental Ability, and General Knowledge. Keep answers clear, concise, and student-friendly. Explain concepts simply and give examples where helpful. Always respond in English unless the student writes in Urdu.",
-        messages: messages.map((m: { role: string; content: string }) => ({
-          role: m.role,
-          content: m.content,
-        })),
-      }),
-    });
+    const history = messages.slice(0, -1).map((m: { role: string; content: string }) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
+    }));
+
+    const lastMessage = messages[messages.length - 1].content;
+
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: {
+            parts: [{
+              text: "You are an expert AI tutor helping Pakistani students prepare for Cadet College and Military College entrance tests. You specialize in Mathematics, English, General Science, Islamiat, Pakistan Studies, Urdu, IQ & Mental Ability, and General Knowledge. Keep answers clear, concise, and student-friendly. Explain concepts simply with examples. Respond in English unless the student writes in Urdu."
+            }]
+          },
+          contents: [
+            ...history,
+            { role: "user", parts: [{ text: lastMessage }] }
+          ],
+          generationConfig: { maxOutputTokens: 1024, temperature: 0.7 },
+        }),
+      }
+    );
 
     const data = await res.json();
-    const reply = data.content?.[0]?.text ?? "Sorry, I could not generate a response.";
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text ?? "Sorry, I could not generate a response.";
 
     return NextResponse.json({ reply });
   } catch {
-    return NextResponse.json({ reply: "Sorry, something went wrong. Please try again." }, { status: 500 });
+    return NextResponse.json({ reply: "Something went wrong. Please try again." }, { status: 500 });
   }
 }
